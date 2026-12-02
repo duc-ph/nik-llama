@@ -62,6 +62,12 @@ nik_llama/
 │   ├── synthesize_result.ipynb    # Results processing
 │   ├── outputs/                   # Generated content and evaluations
 │   └── requirements.txt
+├── eval/                          # Fine-tune vs. base model evaluation
+│   ├── RESULTS.md                 # Detailed results
+│   ├── generate_base.py           # Base model few-shot generation + QC
+│   ├── sampling_experiment.py     # Sampling-setting comparison
+│   ├── judge.py                   # Claude pairwise style judge
+│   └── outputs/                   # Generations and judgments
 └── README.md
 ```
 
@@ -177,6 +183,13 @@ The fine-tuned model successfully generates blog posts that:
 - Follow similar structural patterns (short, impactful paragraphs)
 - Demonstrate coherent reasoning and meaningful insights
 - Avoid common language model pitfalls (repetition, hallucination)
+
+### Evaluation vs. the base model
+
+We compared the fine-tune with the base Llama 3.1 70B (same 4-bit weights) prompted with 6 example posts from the training data, on all 102 held-out 2025 posts. Claude Sonnet 5.5 judged which continuation is closer to the author's style. Full details: [eval/RESULTS.md](eval/RESULTS.md).
+
+- **A frequency penalty significantly improves the base model's output.** With `frequency_penalty=0.3` (T=0.6, top_p=0.9), the base model needs 5.1 attempts on average to produce a post that passes the quality check, versus 9.8 with default sampling. Its first-try pass rate doubles (18 → 37 of 102), and posts that can't pass within 30 attempts drop from 17 to 3.
+- **The overfitted checkpoint wins.** Against those improved base outputs, **ckpt-1628 (overfitted) wins 67% of style comparisons (95% CI 59–76%)**. **ckpt-800, the lowest-validation-loss checkpoint, wins only 43% (34–51%)**, no better than the base model. For matching a specific author's style, the lowest validation loss doesn't pick the best checkpoint.
 
 
 ## License

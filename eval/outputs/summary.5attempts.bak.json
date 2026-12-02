@@ -1,0 +1,20 @@
+{
+  "ckpt_800": {
+    "n_posts": 102,
+    "win_rate": 0.8137254901960784,
+    "clean_wins": 78,
+    "splits": 10,
+    "clean_losses": 14,
+    "judgment_win_rate": 0.8137254901960784,
+    "position_A_pick_rate": 0.5196078431372549
+  },
+  "ckpt_1628": {
+    "n_posts": 102,
+    "win_rate": 0.8970588235294118,
+    "clean_wins": 88,
+    "splits": 7,
+    "clean_losses": 7,
+    "judgment_win_rate": 0.8970588235294118,
+    "position_A_pick_rate": 0.5343137254901961
+  }
+}
